@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Invaders</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="space-backdrop"></div>
+
+  <main class="app-shell">
+    <header class="hud-panel">
+      <div class="hud-toolbar">
+        <p class="toolbar-text">Retro-lydeffekter kan slås til og fra her.</p>
+        <button id="soundToggle" class="pixel-button pixel-button-small" type="button">Lyd: TIL</button>
+      </div>
+
+    </header>
+
+    <section class="arena-frame">
+      <div class="question-panel question-panel-in-frame">
+        <p class="question-label">Finansspørgsmål</p>
+        <p id="questionText" class="question-text">Indlæser spørgsmål...</p>
+        <p class="rule-text">Skyd de forkerte svar ned - men ram ikke det rigtige begreb!</p>
+        <div class="question-meta" aria-label="Spilinformation">
+          <div class="question-meta-item">
+            <span>Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="question-meta-item">
+            <span>Runde</span>
+            <strong id="roundValue">1</strong>
+          </div>
+          <div class="question-meta-item">
+            <span>Mål</span>
+            <strong id="targetScoreValue">3000</strong>
+          </div>
+          <div class="question-meta-item question-meta-lives">
+            <span>Liv</span>
+            <strong id="livesValue" class="life-hearts" aria-label="3 liv"></strong>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas" width="1024" height="640" aria-label="Finance Invaders spilflade"></canvas>
+
+      <section id="startScreen" class="screen-overlay visible" aria-live="polite">
+        <div class="overlay-card intro-card">
+          <p class="eyebrow">Retro finance arcade</p>
+          <h1 class="game-title">Finance Invaders</h1>
+          <p class="overlay-text">
+            Spil individuelt: Læs spørgsmålet, styr rumskibet og skyd de forkerte svar ned uden at ramme det rigtige begreb.
+          </p>
+          <p class="overlay-text strong-text">
+            Skyd de forkerte svar ned - men ram ikke det rigtige begreb!
+          </p>
+          <p class="overlay-text">
+            Når du gennemfører spillet, får du koden til næste opgave på sejrsskærmen.
+          </p>
+          <div class="controls-grid">
+            <div><span>Piletast venstre / A</span><strong>Flyt venstre</strong></div>
+            <div><span>Piletast højre / D</span><strong>Flyt højre</strong></div>
+            <div><span>Mellemrum</span><strong>Skyd</strong></div>
+          </div>
+          <button id="startButton" class="pixel-button" type="button" disabled>Start spil</button>
+        </div>
+      </section>
+
+      <section id="roundScreen" class="screen-overlay" aria-live="polite">
+        <div class="overlay-card">
+          <p class="eyebrow">Bølge ryddet</p>
+          <h2 id="roundMessage" class="overlay-heading">Korrekt! Næste bølge kommer...</h2>
+          <p id="roundExplanation" class="overlay-text"></p>
+          <p class="countdown-text">Næste spørgsmål lander om et øjeblik...</p>
+        </div>
+      </section>
+
+      <section id="gameOverScreen" class="screen-overlay" aria-live="polite">
+        <div class="overlay-card">
+          <p class="eyebrow">Spillet er slut</p>
+          <h2 class="overlay-heading">Game Over</h2>
+          <p class="overlay-text">Din score: <strong id="gameOverScore">0</strong></p>
+          <button id="replayButton" class="pixel-button" type="button">Prøv igen</button>
+        </div>
+      </section>
+
+      <section id="victoryScreen" class="screen-overlay" aria-live="polite">
+        <div class="overlay-card victory-card">
+          <p class="eyebrow">Mission fuldført</p>
+          <h2 class="overlay-heading">Sejr</h2>
+          <p class="victory-text">Tillykke! Koden til næste opgave er &quot;nlhkbhfhjgashgfs461586&quot;.</p>
+          <div class="victory-code-card" aria-label="Kode til næste opgave">
+            <p class="victory-code-label">Kode til næste opgave</p>
+            <p class="victory-code">nlhkbhfhjgashgfs461586</p>
+          </div>
+          <p class="overlay-text">Din score: <strong id="victoryScore">0</strong></p>
+          <button id="victoryReplayButton" class="pixel-button" type="button">Spil igen</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer-panel">
+      <p>Tre skjolde beskytter dig mod fjendens skud. De bliver slidt ned, når de bliver ramt.</p>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
